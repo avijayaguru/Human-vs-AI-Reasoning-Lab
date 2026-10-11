@@ -1,0 +1,81 @@
+{
+  "id": "logic.study-room@1",
+  "family_id": "logic.study-room",
+  "slug": "study-room-week",
+  "version": 1,
+  "variant": "standard",
+  "category": "logic",
+  "difficulty": "easy",
+  "est_minutes": 4,
+  "title": "Study room week",
+  "public": {
+    "summary": "Three clubs share one study room across three days. Find a schedule that follows every rule.",
+    "statement": "The Maple Harbor library has one bookable study room. Three student clubs — Robotics, Chess, and Poetry — each need it for one afternoon this week. The room is free on Monday, Tuesday, and Wednesday. Assign each club to a day so that every rule below is followed.",
+    "facts": [
+      "The room is available Monday, Tuesday, and Wednesday afternoons only.",
+      "The Robotics mentor works at another site on Mondays."
+    ],
+    "constraints": [
+      { "id": "ONE-EACH", "text": "Each club gets exactly one day, and each day hosts exactly one club.", "kind": "rule" },
+      { "id": "ROBOTICS-NOT-MON", "text": "Robotics cannot meet on Monday.", "kind": "rule" },
+      { "id": "CHESS-BEFORE-POETRY", "text": "Chess must meet on an earlier day than Poetry.", "kind": "rule" },
+      { "id": "POETRY-NOT-WED", "text": "Poetry cannot meet on Wednesday.", "kind": "rule" }
+    ],
+    "answer_format": {
+      "kind": "choice_fields",
+      "instructions": "Choose which club uses the room on each day.",
+      "fields": [
+        { "id": "mon", "label": "Monday", "options": [ { "id": "robotics", "label": "Robotics" }, { "id": "chess", "label": "Chess" }, { "id": "poetry", "label": "Poetry" } ] },
+        { "id": "tue", "label": "Tuesday", "options": [ { "id": "robotics", "label": "Robotics" }, { "id": "chess", "label": "Chess" }, { "id": "poetry", "label": "Poetry" } ] },
+        { "id": "wed", "label": "Wednesday", "options": [ { "id": "robotics", "label": "Robotics" }, { "id": "chess", "label": "Chess" }, { "id": "poetry", "label": "Poetry" } ] }
+      ]
+    },
+    "explanation_prompt": "How did you narrow down the days? Which rule did you use first?"
+  },
+  "provenance": {
+    "author": "Reasoning Lab project team (drafted with AI assistance)",
+    "created": "2026-10-10",
+    "license": "CC-BY-4.0",
+    "origin": "original",
+    "fictional_data": true,
+    "contamination_note": "Original task. Its structure resembles common scheduling logic puzzles, so a model may have seen similar patterns."
+  },
+  "private": {
+    "validator": {
+      "engine": "rules",
+      "attributes": {},
+      "rules": [
+        { "type": "all_fields_answered", "constraint_id": "ONE-EACH" },
+        { "type": "distinct", "constraint_id": "ONE-EACH" },
+        { "type": "value_not_in_fields", "constraint_id": "ROBOTICS-NOT-MON", "value": "robotics", "fields": ["mon"] },
+        { "type": "before", "constraint_id": "CHESS-BEFORE-POETRY", "a": "chess", "b": "poetry", "slots": ["mon", "tue", "wed"] },
+        { "type": "value_not_in_fields", "constraint_id": "POETRY-NOT-WED", "value": "poetry", "fields": ["wed"] }
+      ],
+      "expected_solutions": [ { "fields": { "mon": "chess", "tue": "poetry", "wed": "robotics" } } ],
+      "preferences": []
+    },
+    "validator_version": "logic.study-room@1/v1",
+    "rubric": {
+      "version": "rubric-2026-10-a",
+      "dimensions": ["constraints", "alternatives", "assumptions"],
+      "constraint_cues": {
+        "ONE-EACH": ["one day each", "each club", "one club", "exactly one", "each day"],
+        "ROBOTICS-NOT-MON": ["robotics can't", "robotics cannot", "robotics not", "not monday", "mentor"],
+        "CHESS-BEFORE-POETRY": ["before poetry", "earlier than poetry", "chess before", "chess earlier", "chess first"],
+        "POETRY-NOT-WED": ["poetry can't", "poetry cannot", "not wednesday", "poetry not", "poetry isn't"]
+      },
+      "edge_case_cues": [],
+      "trade_off_cues": [],
+      "anchors": { "constraints": "0 = not stated; 1 = rule mentioned; 2 = rule applied to eliminate a placement" }
+    },
+    "reviewed_explanation": {
+      "text": "Poetry cannot be on Wednesday, and Chess must come before Poetry, so Poetry cannot be on Monday either (nothing would be earlier). Poetry is therefore on Tuesday and Chess on Monday. That leaves Wednesday for Robotics, which also respects the no-Monday rule. This is the only schedule that follows every rule.",
+      "accepted_summary": "Monday Chess, Tuesday Poetry, Wednesday Robotics (unique)."
+    },
+    "review": {
+      "author_checked": true,
+      "independent_review": { "status": "pending", "reviewer": null, "date": null },
+      "notes": "Uniqueness confirmed by bounded enumeration in tests/unit/seeds.test.ts."
+    }
+  }
+}

@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/atkinson-hyperlegible/400-italic.css";
+@import "@fontsource-variable/fraunces/index.css";
+
+/*
+ * Research-studio palette. Teal always means "your response", violet always means
+ * "AI explanation" — and both always appear with a text label or icon too.
+ * All text pairs below meet WCAG AA contrast on ivory/paper.
+ */
+@theme {
+  --color-ivory: #fbf8f1;
+  --color-ivory-deep: #f3eee2;
+  --color-paper: #ffffff;
+  --color-line: #e7e0d0;
+  --color-line-strong: #cfc6b2;
+  --color-navy: #13233f;
+  --color-navy-soft: #3d4b66;
+  --color-navy-muted: #66708a;
+  --color-focus: #1d5fd1;
+
+  --color-human: #0b7a72;
+  --color-human-ink: #075e58;
+  --color-human-soft: #e2f3f0;
+  --color-ai: #6a3fc8;
+  --color-ai-ink: #52309e;
+  --color-ai-soft: #efe9fb;
+
+  --color-ok: #1d6f37;
+  --color-ok-soft: #e5f3e8;
+  --color-bad: #b42318;
+  --color-bad-soft: #fbe9e7;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fbf1db;
+
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-navy);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #cfe9e4;
+  }
+  mark {
+    background: transparent;
+    color: inherit;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

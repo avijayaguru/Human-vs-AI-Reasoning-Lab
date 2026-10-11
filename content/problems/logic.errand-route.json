@@ -1,0 +1,90 @@
+{
+  "id": "logic.errand-route@1",
+  "family_id": "logic.errand-route",
+  "slug": "errand-route",
+  "version": 1,
+  "variant": "standard",
+  "category": "logic",
+  "difficulty": "moderate",
+  "est_minutes": 8,
+  "title": "Volunteer errand route",
+  "public": {
+    "summary": "One volunteer, five Saturday errands, and opening-hour rules. Put the stops in a workable order.",
+    "statement": "Jo volunteers for a neighbourhood mutual-aid group. On Saturday Jo has five errands: collect a prescription from the pharmacy, return books to the library, pick up donated bread from the bakery, deliver that bread to the senior centre, and drop leftover groceries at the food bank. Put the five stops in order (stop 1 is first). Any order that follows every rule is accepted.",
+    "facts": [
+      "The pharmacy counter closes early on Saturdays.",
+      "The library book drop locks at the end of the morning.",
+      "The senior centre and the food bank share a loading zone on the same block."
+    ],
+    "constraints": [
+      { "id": "ONE-STOP-EACH", "text": "Each errand is done exactly once.", "kind": "rule" },
+      { "id": "BREAD-STRAIGHT-TO-CENTRE", "text": "The bakery pickup must be immediately followed by the senior-centre delivery.", "kind": "rule" },
+      { "id": "PHARMACY-EARLY", "text": "The pharmacy must be stop 1 or stop 2.", "kind": "rule" },
+      { "id": "LIBRARY-NOT-LAST", "text": "The library cannot be the last stop.", "kind": "rule" },
+      { "id": "CENTRE-THEN-FOODBANK", "text": "The food bank must be the stop immediately after the senior centre.", "kind": "rule" }
+    ],
+    "answer_format": {
+      "kind": "choice_fields",
+      "instructions": "Choose the errand for each stop.",
+      "fields": [
+        { "id": "s1", "label": "Stop 1", "options": [ { "id": "pharmacy", "label": "Pharmacy" }, { "id": "library", "label": "Library" }, { "id": "bakery", "label": "Bakery" }, { "id": "senior", "label": "Senior centre" }, { "id": "foodbank", "label": "Food bank" } ] },
+        { "id": "s2", "label": "Stop 2", "options": [ { "id": "pharmacy", "label": "Pharmacy" }, { "id": "library", "label": "Library" }, { "id": "bakery", "label": "Bakery" }, { "id": "senior", "label": "Senior centre" }, { "id": "foodbank", "label": "Food bank" } ] },
+        { "id": "s3", "label": "Stop 3", "options": [ { "id": "pharmacy", "label": "Pharmacy" }, { "id": "library", "label": "Library" }, { "id": "bakery", "label": "Bakery" }, { "id": "senior", "label": "Senior centre" }, { "id": "foodbank", "label": "Food bank" } ] },
+        { "id": "s4", "label": "Stop 4", "options": [ { "id": "pharmacy", "label": "Pharmacy" }, { "id": "library", "label": "Library" }, { "id": "bakery", "label": "Bakery" }, { "id": "senior", "label": "Senior centre" }, { "id": "foodbank", "label": "Food bank" } ] },
+        { "id": "s5", "label": "Stop 5", "options": [ { "id": "pharmacy", "label": "Pharmacy" }, { "id": "library", "label": "Library" }, { "id": "bakery", "label": "Bakery" }, { "id": "senior", "label": "Senior centre" }, { "id": "foodbank", "label": "Food bank" } ] }
+      ]
+    },
+    "explanation_prompt": "Which errands had to stay together? How did you place the others?"
+  },
+  "provenance": {
+    "author": "Reasoning Lab project team (drafted with AI assistance)",
+    "created": "2026-10-10",
+    "license": "CC-BY-4.0",
+    "origin": "original",
+    "fictional_data": true,
+    "contamination_note": "Original task; sequencing puzzles of this shape are common."
+  },
+  "private": {
+    "validator": {
+      "engine": "rules",
+      "attributes": {},
+      "rules": [
+        { "type": "all_fields_answered", "constraint_id": "ONE-STOP-EACH" },
+        { "type": "distinct", "constraint_id": "ONE-STOP-EACH" },
+        { "type": "immediately_before", "constraint_id": "BREAD-STRAIGHT-TO-CENTRE", "a": "bakery", "b": "senior", "slots": ["s1", "s2", "s3", "s4", "s5"] },
+        { "type": "value_in_fields", "constraint_id": "PHARMACY-EARLY", "value": "pharmacy", "fields": ["s1", "s2"] },
+        { "type": "value_not_in_fields", "constraint_id": "LIBRARY-NOT-LAST", "value": "library", "fields": ["s5"] },
+        { "type": "immediately_before", "constraint_id": "CENTRE-THEN-FOODBANK", "a": "senior", "b": "foodbank", "slots": ["s1", "s2", "s3", "s4", "s5"] }
+      ],
+      "expected_solutions": [
+        { "fields": { "s1": "pharmacy", "s2": "library", "s3": "bakery", "s4": "senior", "s5": "foodbank" } },
+        { "fields": { "s1": "library", "s2": "pharmacy", "s3": "bakery", "s4": "senior", "s5": "foodbank" } }
+      ],
+      "preferences": []
+    },
+    "validator_version": "logic.errand-route@1/v1",
+    "rubric": {
+      "version": "rubric-2026-10-a",
+      "dimensions": ["constraints", "alternatives", "assumptions"],
+      "constraint_cues": {
+        "ONE-STOP-EACH": ["each errand", "exactly once", "once each"],
+        "BREAD-STRAIGHT-TO-CENTRE": ["bakery then", "bakery, senior", "straight to", "bread", "right after the bakery", "bakery immediately"],
+        "PHARMACY-EARLY": ["pharmacy", "stop 1 or 2", "first or second", "early"],
+        "LIBRARY-NOT-LAST": ["library can't be last", "library cannot be last", "library not last", "library isn't last", "not last"],
+        "CENTRE-THEN-FOODBANK": ["food bank after", "then the food bank", "senior centre, food bank", "senior center, food bank", "food bank right after", "loading zone", "block of three", "three in a row"]
+      },
+      "edge_case_cues": [],
+      "trade_off_cues": [],
+      "anchors": {}
+    },
+    "reviewed_explanation": {
+      "text": "Bakery, senior centre, and food bank must be three stops in a row. If that block took stops 1–3, the pharmacy would be stop 4 or 5, which breaks the early rule. If it took stops 2–4, the pharmacy would need stop 1 and the library would be last, which is not allowed. So the block is stops 3–5, and the pharmacy and library take stops 1 and 2 in either order.",
+      "accepted_summary": "Pharmacy/Library in stops 1–2 (either order), then Bakery, Senior centre, Food bank."
+    },
+    "review": {
+      "author_checked": true,
+      "independent_review": { "status": "pending", "reviewer": null, "date": null },
+      "notes": "Two solutions; confirmed by enumeration."
+    }
+  }
+}

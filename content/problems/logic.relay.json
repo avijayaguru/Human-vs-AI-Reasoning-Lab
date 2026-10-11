@@ -1,0 +1,85 @@
+{
+  "id": "logic.relay@1",
+  "family_id": "logic.relay",
+  "slug": "relay-order",
+  "version": 1,
+  "variant": "standard",
+  "category": "logic",
+  "difficulty": "easy",
+  "est_minutes": 5,
+  "title": "Charity relay order",
+  "public": {
+    "summary": "Four runners, four legs, three rules. Find a running order that works.",
+    "statement": "Four friends — Ana, Ben, Cy, and Dee — are running a four-leg charity relay. Each person runs exactly one leg. Choose a running order for legs 1 to 4 that follows every rule. There may be more than one valid order; any order that follows all the rules is accepted.",
+    "facts": [
+      "Leg 1 starts at the park gate and leg 4 finishes at the stadium.",
+      "Cy is recovering from a sprained ankle and wants a middle leg on flat ground."
+    ],
+    "constraints": [
+      { "id": "ONE-LEG-EACH", "text": "Each runner runs exactly one leg.", "kind": "rule" },
+      { "id": "CY-MIDDLE", "text": "Cy runs neither the first nor the last leg.", "kind": "rule" },
+      { "id": "ANA-BEFORE-BEN", "text": "Ana runs an earlier leg than Ben.", "kind": "rule" },
+      { "id": "DEE-NOT-NEXT-TO-CY", "text": "Dee's leg is not directly before or directly after Cy's leg.", "kind": "rule" }
+    ],
+    "answer_format": {
+      "kind": "choice_fields",
+      "instructions": "Choose who runs each leg.",
+      "fields": [
+        { "id": "leg1", "label": "Leg 1", "options": [ { "id": "ana", "label": "Ana" }, { "id": "ben", "label": "Ben" }, { "id": "cy", "label": "Cy" }, { "id": "dee", "label": "Dee" } ] },
+        { "id": "leg2", "label": "Leg 2", "options": [ { "id": "ana", "label": "Ana" }, { "id": "ben", "label": "Ben" }, { "id": "cy", "label": "Cy" }, { "id": "dee", "label": "Dee" } ] },
+        { "id": "leg3", "label": "Leg 3", "options": [ { "id": "ana", "label": "Ana" }, { "id": "ben", "label": "Ben" }, { "id": "cy", "label": "Cy" }, { "id": "dee", "label": "Dee" } ] },
+        { "id": "leg4", "label": "Leg 4", "options": [ { "id": "ana", "label": "Ana" }, { "id": "ben", "label": "Ben" }, { "id": "cy", "label": "Cy" }, { "id": "dee", "label": "Dee" } ] }
+      ]
+    },
+    "explanation_prompt": "Where did you start? Did you notice whether more than one order works?"
+  },
+  "provenance": {
+    "author": "Reasoning Lab project team (drafted with AI assistance)",
+    "created": "2026-10-10",
+    "license": "CC-BY-4.0",
+    "origin": "original",
+    "fictional_data": true,
+    "contamination_note": "Original task with two valid answers; ordering puzzles of this shape are common online."
+  },
+  "private": {
+    "validator": {
+      "engine": "rules",
+      "attributes": {},
+      "rules": [
+        { "type": "all_fields_answered", "constraint_id": "ONE-LEG-EACH" },
+        { "type": "distinct", "constraint_id": "ONE-LEG-EACH" },
+        { "type": "value_not_in_fields", "constraint_id": "CY-MIDDLE", "value": "cy", "fields": ["leg1", "leg4"] },
+        { "type": "before", "constraint_id": "ANA-BEFORE-BEN", "a": "ana", "b": "ben", "slots": ["leg1", "leg2", "leg3", "leg4"] },
+        { "type": "not_adjacent", "constraint_id": "DEE-NOT-NEXT-TO-CY", "a": "dee", "b": "cy", "slots": ["leg1", "leg2", "leg3", "leg4"] }
+      ],
+      "expected_solutions": [
+        { "fields": { "leg1": "ana", "leg2": "cy", "leg3": "ben", "leg4": "dee" } },
+        { "fields": { "leg1": "dee", "leg2": "ana", "leg3": "cy", "leg4": "ben" } }
+      ],
+      "preferences": []
+    },
+    "validator_version": "logic.relay@1/v1",
+    "rubric": {
+      "version": "rubric-2026-10-a",
+      "dimensions": ["constraints", "alternatives", "assumptions"],
+      "constraint_cues": {
+        "ONE-LEG-EACH": ["one leg", "each runner", "exactly one"],
+        "CY-MIDDLE": ["cy can't", "cy cannot", "cy runs leg 2", "cy runs leg 3", "middle", "not first or last", "leg 2 or 3", "leg 2 or leg 3"],
+        "ANA-BEFORE-BEN": ["ana before ben", "ana earlier", "before ben", "ana runs before"],
+        "DEE-NOT-NEXT-TO-CY": ["next to cy", "beside cy", "adjacent", "dee can't", "dee cannot", "directly before", "directly after"]
+      },
+      "edge_case_cues": [],
+      "trade_off_cues": [],
+      "anchors": { "alternatives": "Stating that a second valid order exists counts as an explicit alternative." }
+    },
+    "reviewed_explanation": {
+      "text": "Cy must run leg 2 or leg 3. If Cy runs leg 2, Dee cannot run legs 1 or 3, so Dee runs leg 4; Ana and Ben fill legs 1 and 3 with Ana first: Ana, Cy, Ben, Dee. If Cy runs leg 3, Dee cannot run legs 2 or 4, so Dee runs leg 1; Ana and Ben fill legs 2 and 4: Dee, Ana, Cy, Ben. Both orders follow every rule.",
+      "accepted_summary": "Two valid orders: Ana–Cy–Ben–Dee or Dee–Ana–Cy–Ben."
+    },
+    "review": {
+      "author_checked": true,
+      "independent_review": { "status": "pending", "reviewer": null, "date": null },
+      "notes": "Two solutions by design, to test that valid alternative answers are accepted."
+    }
+  }
+}

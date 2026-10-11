@@ -1,0 +1,127 @@
+{
+  "family": true,
+  "family_id": "community.venue",
+  "slug": "accessible-venue",
+  "version": 1,
+  "category": "community",
+  "difficulty": "easy",
+  "est_minutes": 6,
+  "title": "Pick a venue for the coding showcase",
+  "public": {
+    "summary": "Choose a venue for a 60-guest youth coding showcase using the requirements and the venue table.",
+    "statement": "The fictional Maple Harbor Youth Coding Club is hosting an end-of-term showcase for 60 guests: students, families, and mentors. You are helping the organisers choose one venue from the table below. Choose a venue that meets every listed requirement. If more than one venue qualifies, any qualifying venue is accepted; say why you chose yours.",
+    "facts": [
+      "The club's budget for the venue is $500.",
+      "Two of the confirmed guests use wheelchairs.",
+      "Most families will arrive by bus or light rail."
+    ],
+    "fact_table": {
+      "caption": "Venue options (fictional)",
+      "columns": ["Venue", "Cost", "Capacity", "Step-free entrance", "Walk from transit"],
+      "rows": [
+        ["Riverside Hall", "$450", "80", "No — three front steps, no ramp", "4 min"],
+        ["Oak Street Library Room", "$300", "50", "Yes", "3 min"],
+        ["Harbor Community Center", "$480", "70", "Yes — ramp and lift", "9 min"],
+        ["Summit Arts Loft", "$380", "90", "No — second floor, no lift", "2 min"],
+        ["Westfield School Gym", "$520", "150", "Yes", "6 min"],
+        ["Pine Grove Pavilion", "$250", "100", "Yes", "25 min"]
+      ]
+    },
+    "constraints": [
+      { "id": "PICK-ONE", "text": "Choose exactly one venue.", "kind": "rule" },
+      { "id": "BUDGET", "text": "Venue cost must be $500 or less.", "kind": "rule" },
+      { "id": "CAPACITY", "text": "Capacity must be at least 60 people.", "kind": "rule" },
+      { "id": "STEP-FREE", "text": "The venue must have a step-free entrance so every guest can get in.", "kind": "practical" },
+      { "id": "TRANSIT", "text": "The venue must be at most a 12-minute walk from transit.", "kind": "rule" }
+    ],
+    "answer_format": {
+      "kind": "choice_fields",
+      "instructions": "Choose one venue.",
+      "fields": [
+        { "id": "venue", "label": "Venue", "options": [
+          { "id": "riverside", "label": "Riverside Hall" },
+          { "id": "oak", "label": "Oak Street Library Room" },
+          { "id": "harbor", "label": "Harbor Community Center" },
+          { "id": "summit", "label": "Summit Arts Loft" },
+          { "id": "westfield", "label": "Westfield School Gym" },
+          { "id": "pinegrove", "label": "Pine Grove Pavilion" }
+        ] }
+      ]
+    },
+    "explanation_prompt": "Which requirements ruled venues out? What trade-offs did you weigh between the remaining options?"
+  },
+  "provenance": {
+    "author": "Reasoning Lab project team (drafted with AI assistance)",
+    "created": "2026-10-10",
+    "license": "CC-BY-4.0",
+    "origin": "original",
+    "fictional_data": true,
+    "contamination_note": "Original fictional data; not published before 2026-10-10."
+  },
+  "private": {
+    "validator": {
+      "engine": "rules",
+      "attributes": {
+        "riverside": { "cost": 450, "capacity": 80, "step_free": false, "transit_min": 4 },
+        "oak": { "cost": 300, "capacity": 50, "step_free": true, "transit_min": 3 },
+        "harbor": { "cost": 480, "capacity": 70, "step_free": true, "transit_min": 9 },
+        "summit": { "cost": 380, "capacity": 90, "step_free": false, "transit_min": 2 },
+        "westfield": { "cost": 520, "capacity": 150, "step_free": true, "transit_min": 6 },
+        "pinegrove": { "cost": 250, "capacity": 100, "step_free": true, "transit_min": 25 }
+      },
+      "fact_table_binding": { "label_column": 0, "columns": { "cost": 1, "capacity": 2, "step_free": 3, "transit_min": 4 } },
+      "rules": [
+        { "type": "all_fields_answered", "constraint_id": "PICK-ONE" },
+        { "type": "field_attr", "constraint_id": "BUDGET", "field": "venue", "attr": "cost", "op": "lte", "value": 500 },
+        { "type": "field_attr", "constraint_id": "CAPACITY", "field": "venue", "attr": "capacity", "op": "gte", "value": 60 },
+        { "type": "field_attr", "constraint_id": "STEP-FREE", "field": "venue", "attr": "step_free", "op": "eq", "value": true },
+        { "type": "field_attr", "constraint_id": "TRANSIT", "field": "venue", "attr": "transit_min", "op": "lte", "value": 12 }
+      ],
+      "expected_solutions": [],
+      "preferences": ["A lower cost or shorter walk may be preferable, but any venue meeting every requirement is accepted."]
+    },
+    "validator_version": "community.venue@1/v1",
+    "rubric": {
+      "version": "rubric-2026-10-a",
+      "dimensions": ["constraints", "alternatives", "assumptions", "trade_offs"],
+      "constraint_cues": {
+        "PICK-ONE": ["one venue", "chose", "choose", "pick"],
+        "BUDGET": ["budget", "$500", "cost", "price", "afford", "cheap", "expensive", "over budget"],
+        "CAPACITY": ["capacity", "60", "fit", "too small", "seats", "room for"],
+        "STEP-FREE": ["step-free", "step free", "wheelchair", "ramp", "lift", "elevator", "accessible", "accessibility", "steps", "stairs"],
+        "TRANSIT": ["transit", "bus", "light rail", "walk", "12 min", "12-minute", "minutes away", "too far"]
+      },
+      "edge_case_cues": [],
+      "trade_off_cues": ["trade-off", "tradeoff", "cheaper", "closer", "versus", "instead", "on the other hand"],
+      "anchors": { "constraints": "Credit requires naming the requirement (e.g. wheelchair access), not just the venue." }
+    },
+    "reviewed_explanation": { "text": "", "accepted_summary": "" },
+    "review": {
+      "author_checked": true,
+      "independent_review": { "status": "pending", "reviewer": null, "date": null },
+      "notes": "Matched variants differ only in the STEP-FREE requirement and the wheelchair-user fact."
+    }
+  },
+  "variants": [
+    {
+      "variant": "with-constraint",
+      "id": "community.venue@1-with-constraint",
+      "expected_solutions": [ { "fields": { "venue": "harbor" } } ],
+      "reviewed_explanation": {
+        "text": "Westfield is over budget, Oak Street is too small, and Pine Grove is a 25-minute walk from transit. Of the rest, Riverside Hall has front steps with no ramp and Summit Arts Loft is on a second floor with no lift, so neither meets the step-free requirement. Harbor Community Center is the only venue that meets every requirement, though it is the furthest of the qualifying walks at 9 minutes.",
+        "accepted_summary": "Harbor Community Center (unique)."
+      }
+    },
+    {
+      "variant": "without-constraint",
+      "id": "community.venue@1-without-constraint",
+      "omit_constraints": ["STEP-FREE"],
+      "omit_facts": [1],
+      "expected_solutions": [ { "fields": { "venue": "riverside" } }, { "fields": { "venue": "harbor" } }, { "fields": { "venue": "summit" } } ],
+      "reviewed_explanation": {
+        "text": "Westfield is over budget, Oak Street is too small, and Pine Grove is a 25-minute walk from transit. Riverside Hall, Harbor Community Center, and Summit Arts Loft all meet the listed requirements. Summit is cheapest and closest; Harbor is the only remaining option with a step-free entrance, which was not a listed requirement in this version but may matter to guests.",
+        "accepted_summary": "Riverside Hall, Harbor Community Center, or Summit Arts Loft."
+      }
+    }
+  ]
+}

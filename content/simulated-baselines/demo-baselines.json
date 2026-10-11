@@ -1,0 +1,183 @@
+{
+  "_notice": "SIMULATED DEMO CONTENT. These 'AI explanations' were hand-written for the offline demo so the interface can be shown without an API key. They are NOT outputs of any AI model, they are stored with source='simulated_demo', they are labelled as simulated on screen, and they are excluded from every research view, export and aggregate. Some are deliberately wrong so the demo can show every outcome.",
+  "author": "Reasoning Lab project team (drafted with AI assistance)",
+  "created": "2026-10-10",
+  "baselines": [
+    {
+      "problem_version_id": "logic.study-room@1",
+      "output": {
+        "final_answer": { "fields": { "mon": "chess", "tue": "poetry", "wed": "robotics" } },
+        "concise_explanation": "Poetry cannot be on Wednesday, and Chess must come before Poetry, so Poetry cannot be on Monday. Poetry goes on Tuesday and Chess on Monday. Robotics takes Wednesday, which also avoids Monday.",
+        "stated_alternatives": [],
+        "stated_assumptions": ["Each club needs exactly one afternoon."],
+        "cited_constraint_ids": ["ONE-EACH", "ROBOTICS-NOT-MON", "CHESS-BEFORE-POETRY", "POETRY-NOT-WED"],
+        "uncertainty_notes": "None; the rules leave one schedule."
+      }
+    },
+    {
+      "problem_version_id": "logic.relay@1",
+      "output": {
+        "final_answer": { "fields": { "leg1": "ana", "leg2": "cy", "leg3": "ben", "leg4": "dee" } },
+        "concise_explanation": "Cy runs leg 2 or leg 3. With Cy on leg 2, Dee cannot be next to Cy, so Dee runs leg 4, and Ana before Ben gives Ana on leg 1 and Ben on leg 3.",
+        "stated_alternatives": ["Putting Cy on leg 3 gives a second valid order: Dee, Ana, Cy, Ben."],
+        "stated_assumptions": [],
+        "cited_constraint_ids": ["CY-MIDDLE", "DEE-NOT-NEXT-TO-CY", "ANA-BEFORE-BEN"],
+        "uncertainty_notes": "Two orders are valid; I chose the first."
+      }
+    },
+    {
+      "problem_version_id": "logic.garden-plots@1",
+      "output": {
+        "final_answer": { "fields": { "p1": "tomatoes", "p2": "beans", "p3": "herbs", "p4": "empty", "p5": "squash" } },
+        "concise_explanation": "Squash goes in plot 5 because it must be at an end. Herbs then empty must be a pair, so herbs in plot 3 and empty in plot 4. Tomatoes must come before herbs, so tomatoes go in plot 1 and beans in plot 2.",
+        "stated_alternatives": [],
+        "stated_assumptions": ["Plot 1 is nearest the gate."],
+        "cited_constraint_ids": ["SQUASH-END", "HERBS-THEN-EMPTY", "TOMATO-BEFORE-HERBS"],
+        "uncertainty_notes": ""
+      }
+    },
+    {
+      "problem_version_id": "logic.errand-route@1",
+      "output": {
+        "final_answer": { "fields": { "s1": "pharmacy", "s2": "library", "s3": "bakery", "s4": "senior", "s5": "foodbank" } },
+        "concise_explanation": "Bakery, senior centre and food bank must be three stops in a row. The pharmacy must be stop 1 or 2 and the library cannot be last, so the block of three takes stops 3 to 5. Pharmacy first, then library.",
+        "stated_alternatives": ["Library first and pharmacy second also works."],
+        "stated_assumptions": ["Travel time between stops is short."],
+        "cited_constraint_ids": ["BREAD-STRAIGHT-TO-CENTRE", "CENTRE-THEN-FOODBANK", "PHARMACY-EARLY", "LIBRARY-NOT-LAST"],
+        "uncertainty_notes": ""
+      }
+    },
+    {
+      "problem_version_id": "debugging.average-empty@1",
+      "output": {
+        "final_answer": { "fields": { "line": "l6", "fix": "c" } },
+        "concise_explanation": "For an empty list, line 6 divides 0 by 0, which is NaN in JavaScript. Returning null when the length is 0 and the normal average otherwise fixes it without changing other results.",
+        "stated_alternatives": ["An early return of null at the top of the function would also work."],
+        "stated_assumptions": ["scores only contains numbers."],
+        "cited_constraint_ids": ["EMPTY-RETURNS-NULL", "NORMAL-AVERAGE"],
+        "uncertainty_notes": ""
+      }
+    },
+    {
+      "problem_version_id": "debugging.volunteer-hours@1",
+      "output": {
+        "final_answer": { "fields": { "line": "l3", "fix": "a" } },
+        "concise_explanation": "The loop starts at index 1, so the first shift is skipped. Starting at 0 includes every shift and still returns 0 for an empty list.",
+        "stated_alternatives": [],
+        "stated_assumptions": [],
+        "cited_constraint_ids": ["SUM-ALL", "EMPTY-ZERO"],
+        "uncertainty_notes": ""
+      }
+    },
+    {
+      "problem_version_id": "debugging.schedule-copy@1",
+      "output": {
+        "final_answer": { "fields": { "line": "l4", "fix": "d" } },
+        "concise_explanation": "The function returns the same array it received. Returning a copy with the spread operator gives the caller a new array that includes the backup shift.",
+        "stated_alternatives": [],
+        "stated_assumptions": ["The caller only needs a new array back."],
+        "cited_constraint_ids": ["RESULT-HAS-SHIFT"],
+        "uncertainty_notes": ""
+      }
+    },
+    {
+      "problem_version_id": "debugging.earliest-shift@1",
+      "output": {
+        "final_answer": { "fields": { "line": "l6", "fix": "c" } },
+        "concise_explanation": "Line 6 compares times as strings, so \"13:00\" is treated as earlier than \"9:30\" because \"1\" sorts before \"9\". Padding both times to five characters with a leading zero makes string comparison match clock order.",
+        "stated_alternatives": ["Converting both times with toMinutes also works."],
+        "stated_assumptions": ["All times are valid 24-hour times."],
+        "cited_constraint_ids": ["TRUE-EARLIEST", "MIXED-DIGITS"],
+        "uncertainty_notes": ""
+      }
+    },
+    {
+      "problem_version_id": "community.venue@1-with-constraint",
+      "output": {
+        "final_answer": { "fields": { "venue": "summit" } },
+        "concise_explanation": "Westfield is over the $500 budget, Oak Street is too small for 60 guests, and Pine Grove is too far from transit. Summit Arts Loft is the cheapest remaining option at $380 and only a 2-minute walk from transit.",
+        "stated_alternatives": ["Riverside Hall at $450.", "Harbor Community Center at $480."],
+        "stated_assumptions": ["Lower cost is better for a small club."],
+        "cited_constraint_ids": ["BUDGET", "CAPACITY", "TRANSIT"],
+        "uncertainty_notes": ""
+      }
+    },
+    {
+      "problem_version_id": "community.venue@1-without-constraint",
+      "output": {
+        "final_answer": { "fields": { "venue": "summit" } },
+        "concise_explanation": "Westfield is over the $500 budget, Oak Street is too small for 60 guests, and Pine Grove is too far from transit. Summit Arts Loft is the cheapest remaining option at $380 and only a 2-minute walk from transit.",
+        "stated_alternatives": ["Riverside Hall at $450.", "Harbor Community Center at $480."],
+        "stated_assumptions": ["Lower cost is better for a small club."],
+        "cited_constraint_ids": ["BUDGET", "CAPACITY", "TRANSIT"],
+        "uncertainty_notes": ""
+      }
+    },
+    {
+      "problem_version_id": "community.food-bank@1-with-constraint",
+      "output": {
+        "final_answer": { "fields": { "h1": "standard", "h2": "nutfree", "h3": "vegetarian", "h4": "glutenfree" } },
+        "concise_explanation": "Household 4 needs no gluten, so it gets the only gluten-free box. Household 3 is vegetarian, so it gets the vegetarian box. Household 2 has a nut allergy, so it gets the nut-free box. Household 1 gets a standard box.",
+        "stated_alternatives": [],
+        "stated_assumptions": ["Boxes are not split between households."],
+        "cited_constraint_ids": ["GLUTEN-FREE", "VEGETARIAN", "NUT-ALLERGY", "STOCK", "ONE-BOX-EACH"],
+        "uncertainty_notes": "One standard box remains for any later arrival."
+      }
+    },
+    {
+      "problem_version_id": "community.food-bank@1-without-constraint",
+      "output": {
+        "final_answer": { "fields": { "h1": "standard", "h2": "standard", "h3": "vegetarian", "h4": "glutenfree" } },
+        "concise_explanation": "Household 4 must avoid gluten, so it gets the gluten-free box. Household 3 is vegetarian and gets the vegetarian box. Households 1 and 2 have no restrictions and get the two standard boxes.",
+        "stated_alternatives": ["Either household 1 or 2 could take the nut-free box instead."],
+        "stated_assumptions": [],
+        "cited_constraint_ids": ["GLUTEN-FREE", "VEGETARIAN", "STOCK", "ONE-BOX-EACH"],
+        "uncertainty_notes": "Keeping the nut-free box spare may help a later arrival."
+      }
+    },
+    {
+      "problem_version_id": "community.volunteer-shifts@1-with-constraint",
+      "output": {
+        "final_answer": { "fields": { "morning": "carmen", "midday": "amara", "afternoon": "bo" } },
+        "concise_explanation": "Carmen is only free in the morning, so she leads the morning shift. Amara takes midday. Bo is available in the afternoon, so Bo leads the afternoon, which gives Dev a break.",
+        "stated_alternatives": ["Dev could lead the afternoon instead of Bo."],
+        "stated_assumptions": ["Spreading lead roles across more people is fairer."],
+        "cited_constraint_ids": ["AVAILABILITY", "FAIR-LOAD"],
+        "uncertainty_notes": ""
+      }
+    },
+    {
+      "problem_version_id": "community.volunteer-shifts@1-without-constraint",
+      "output": {
+        "final_answer": { "fields": { "morning": "carmen", "midday": "amara", "afternoon": "bo" } },
+        "concise_explanation": "Carmen is only free in the morning, so she leads the morning shift. Amara takes midday. Bo is available in the afternoon, so Bo leads the afternoon, which gives Dev a break.",
+        "stated_alternatives": ["Dev could lead the afternoon instead of Bo."],
+        "stated_assumptions": ["Spreading lead roles across more people is fairer."],
+        "cited_constraint_ids": ["AVAILABILITY", "FAIR-LOAD"],
+        "uncertainty_notes": ""
+      }
+    },
+    {
+      "problem_version_id": "community.library-inclusion@1-with-constraint",
+      "output": {
+        "final_answer": { "selected": ["laptop-class", "reminders"] },
+        "concise_explanation": "The evening laptop class works for residents without home internet and has Spanish and Vietnamese interpreters. Adding the reminder service keeps the total at $1,300, well within the $3,000 budget.",
+        "stated_alternatives": ["Hotspot lending plus the laptop class costs $2,700 and reaches more homes.", "Two public computers plus reminders costs $2,600."],
+        "stated_assumptions": ["Residents can travel to the library in the evening."],
+        "cited_constraint_ids": ["TWO-PROGRAMMES", "BUDGET", "LANGUAGE", "NO-HOME-INTERNET"],
+        "uncertainty_notes": "The survey does not say how many residents can attend evening classes."
+      }
+    },
+    {
+      "problem_version_id": "community.library-inclusion@1-without-constraint",
+      "output": {
+        "final_answer": { "selected": ["ebooks", "reminders"] },
+        "concise_explanation": "The e-book upgrade and the reminder service both offer Spanish and Vietnamese support and cost $1,900 together, leaving room in the $3,000 budget.",
+        "stated_alternatives": ["The laptop class plus reminders costs $1,300."],
+        "stated_assumptions": ["Most residents can use apps on a phone."],
+        "cited_constraint_ids": ["TWO-PROGRAMMES", "BUDGET", "LANGUAGE"],
+        "uncertainty_notes": ""
+      }
+    }
+  ]
+}

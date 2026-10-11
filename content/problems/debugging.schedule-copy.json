@@ -1,0 +1,92 @@
+{
+  "id": "debugging.schedule-copy@1",
+  "family_id": "debugging.schedule-copy",
+  "slug": "schedule-copy",
+  "version": 1,
+  "variant": "standard",
+  "category": "debugging",
+  "difficulty": "moderate",
+  "est_minutes": 6,
+  "title": "The schedule that changed itself",
+  "public": {
+    "summary": "Adding a backup shift also changes the original schedule. Find out why and pick a fix.",
+    "statement": "A volunteer coordinator keeps the published schedule and a draft side by side so she can compare them. addBackupShift() should return a NEW array containing all the original shifts plus the backup shift at the end. The original schedule array must not change. After calling it, the coordinator sees the backup shift in the published schedule too. Identify the faulty line and choose a change that meets the specification.",
+    "facts": [
+      "schedule is an array of shift objects; shift is one more shift object.",
+      "Arrays in JavaScript are objects; assigning one to a new variable does not copy it."
+    ],
+    "code": {
+      "language": "javascript",
+      "lines": [
+        "function addBackupShift(schedule, shift) {",
+        "  const updated = schedule;",
+        "  updated.push(shift);",
+        "  return updated;",
+        "}"
+      ]
+    },
+    "constraints": [
+      { "id": "ORIGINAL-UNCHANGED", "text": "The original schedule array must not be modified.", "kind": "rule" },
+      { "id": "RESULT-HAS-SHIFT", "text": "The returned array contains every original shift followed by the backup shift.", "kind": "rule" }
+    ],
+    "answer_format": {
+      "kind": "choice_fields",
+      "instructions": "Choose the faulty line and the fix.",
+      "fields": [
+        { "id": "line", "label": "Which line is the root cause?", "options": [ { "id": "l2", "label": "Line 2" }, { "id": "l3", "label": "Line 3" }, { "id": "l4", "label": "Line 4" } ] },
+        { "id": "fix", "label": "Which change meets the specification?", "options": [
+          { "id": "a", "label": "Change line 2", "code": "  const updated = [...schedule];", "patch": { "op": "replace", "line": 2 } },
+          { "id": "b", "label": "Change line 2", "code": "  const updated = schedule.slice();", "patch": { "op": "replace", "line": 2 } },
+          { "id": "c", "label": "Change line 2", "code": "  const updated = Object.freeze(schedule);", "patch": { "op": "replace", "line": 2 } },
+          { "id": "d", "label": "Change line 4", "code": "  return [...updated];", "patch": { "op": "replace", "line": 4 } }
+        ] }
+      ]
+    },
+    "explanation_prompt": "Why does the original change? How would you confirm the fix leaves it untouched?"
+  },
+  "provenance": {
+    "author": "Reasoning Lab project team (drafted with AI assistance)",
+    "created": "2026-10-10",
+    "license": "CC-BY-4.0",
+    "origin": "original",
+    "fictional_data": true,
+    "contamination_note": "Aliasing bugs are widely discussed; option d is a deliberately plausible distractor."
+  },
+  "private": {
+    "validator": {
+      "engine": "answer_key",
+      "accepted": [ { "line": "l2", "fix": "a" }, { "line": "l2", "fix": "b" } ],
+      "harness": {
+        "entry": "addBackupShift",
+        "helpers": [],
+        "patch_field": "fix",
+        "cases": [
+          { "name": "original unchanged", "check": "(() => { const s = [{ id: 1 }, { id: 2 }]; addBackupShift(s, { id: 3 }); return s.length === 2; })()" },
+          { "name": "result appended", "check": "(() => { const s = [{ id: 1 }]; const r = addBackupShift(s, { id: 9 }); return r.length === 2 && r[0].id === 1 && r[1].id === 9; })()" },
+          { "name": "new array returned", "check": "(() => { const s = []; const r = addBackupShift(s, { id: 1 }); return r !== s && s.length === 0; })()" }
+        ]
+      }
+    },
+    "validator_version": "debugging.schedule-copy@1/v1",
+    "rubric": {
+      "version": "rubric-2026-10-a",
+      "dimensions": ["constraints", "edge_cases", "alternatives", "assumptions"],
+      "constraint_cues": {
+        "ORIGINAL-UNCHANGED": ["original", "same array", "reference", "mutat", "alias", "not a copy", "doesn't copy", "does not copy"],
+        "RESULT-HAS-SHIFT": ["new array", "copy", "spread", "slice", "appended", "at the end"]
+      },
+      "edge_case_cues": ["empty schedule", "empty array", "shallow", "nested", "objects inside"],
+      "trade_off_cues": [],
+      "anchors": {}
+    },
+    "reviewed_explanation": {
+      "text": "Line 2 makes updated point to the same array as schedule, so push on line 3 changes the original. Copying first — [...schedule] (option a) or schedule.slice() (option b) — fixes it. Freezing (option c) makes push throw a TypeError. Copying on return (option d) is too late: the original was already modified on line 3. Note that both copies are shallow; the shift objects themselves are shared, which is fine here because they are not changed.",
+      "accepted_summary": "Line 2 with fix a or fix b."
+    },
+    "review": {
+      "author_checked": true,
+      "independent_review": { "status": "pending", "reviewer": null, "date": null },
+      "notes": "Patch outcomes confirmed by running reviewed cases."
+    }
+  }
+}

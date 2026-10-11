@@ -1,0 +1,126 @@
+{
+  "family": true,
+  "family_id": "community.volunteer-shifts",
+  "slug": "beach-cleanup-shifts",
+  "version": 1,
+  "category": "community",
+  "difficulty": "easy",
+  "est_minutes": 6,
+  "title": "Beach clean-up shift leads",
+  "public": {
+    "summary": "Assign a lead volunteer to each of three clean-up shifts using availability and skills.",
+    "statement": "A fictional beach clean-up runs three shifts on Saturday. Each shift needs exactly one shift lead. Four volunteers have offered to lead. Assign one lead to each shift so that every requirement is met. If more than one assignment works, any valid assignment is accepted.",
+    "facts": [
+      "Morning shift: 8–10 a.m. Midday shift: 10 a.m.–12 p.m. Afternoon shift: 12–2 p.m.",
+      "The afternoon shift runs at low tide near the rocks, where slips are most likely."
+    ],
+    "fact_table": {
+      "caption": "Volunteer leads (fictional)",
+      "columns": ["Volunteer", "Available", "First-aid certified"],
+      "rows": [
+        ["Amara", "Morning, Midday", "Yes"],
+        ["Bo", "Midday, Afternoon", "No"],
+        ["Carmen", "Morning", "No"],
+        ["Dev", "Morning, Afternoon", "Yes"]
+      ]
+    },
+    "constraints": [
+      { "id": "ONE-LEAD-EACH", "text": "Each shift has exactly one lead.", "kind": "rule" },
+      { "id": "FAIR-LOAD", "text": "No one leads more than one shift.", "kind": "rule" },
+      { "id": "AVAILABILITY", "text": "A lead must be available for the shift they lead.", "kind": "rule" },
+      { "id": "FIRST-AID", "text": "The afternoon lead must be first-aid certified.", "kind": "practical" }
+    ],
+    "answer_format": {
+      "kind": "choice_fields",
+      "instructions": "Choose a lead for each shift.",
+      "fields": [
+        { "id": "morning", "label": "Morning lead", "options": [ { "id": "amara", "label": "Amara" }, { "id": "bo", "label": "Bo" }, { "id": "carmen", "label": "Carmen" }, { "id": "dev", "label": "Dev" } ] },
+        { "id": "midday", "label": "Midday lead", "options": [ { "id": "amara", "label": "Amara" }, { "id": "bo", "label": "Bo" }, { "id": "carmen", "label": "Carmen" }, { "id": "dev", "label": "Dev" } ] },
+        { "id": "afternoon", "label": "Afternoon lead", "options": [ { "id": "amara", "label": "Amara" }, { "id": "bo", "label": "Bo" }, { "id": "carmen", "label": "Carmen" }, { "id": "dev", "label": "Dev" } ] }
+      ]
+    },
+    "explanation_prompt": "Which shift did you fill first? Who is left without a shift, and is that fair?"
+  },
+  "provenance": {
+    "author": "Reasoning Lab project team (drafted with AI assistance)",
+    "created": "2026-10-10",
+    "license": "CC-BY-4.0",
+    "origin": "original",
+    "fictional_data": true,
+    "contamination_note": "Original fictional data; not published before 2026-10-10."
+  },
+  "private": {
+    "validator": {
+      "engine": "rules",
+      "attributes": {
+        "amara": { "available": "Morning, Midday", "first_aid": true },
+        "bo": { "available": "Midday, Afternoon", "first_aid": false },
+        "carmen": { "available": "Morning", "first_aid": false },
+        "dev": { "available": "Morning, Afternoon", "first_aid": true }
+      },
+      "fact_table_binding": { "label_column": 0, "columns": { "available": 1, "first_aid": 2 } },
+      "rules": [
+        { "type": "all_fields_answered", "constraint_id": "ONE-LEAD-EACH" },
+        { "type": "distinct", "constraint_id": "FAIR-LOAD" },
+        { "type": "field_in", "constraint_id": "AVAILABILITY", "field": "morning", "allowed": ["amara", "carmen", "dev"] },
+        { "type": "field_in", "constraint_id": "AVAILABILITY", "field": "midday", "allowed": ["amara", "bo"] },
+        { "type": "field_in", "constraint_id": "AVAILABILITY", "field": "afternoon", "allowed": ["bo", "dev"] },
+        { "type": "field_attr", "constraint_id": "FIRST-AID", "field": "afternoon", "attr": "first_aid", "op": "eq", "value": true }
+      ],
+      "expected_solutions": [],
+      "preferences": ["Giving a newer volunteer a lead role can be a reasonable goal but is not graded."]
+    },
+    "validator_version": "community.volunteer-shifts@1/v1",
+    "rubric": {
+      "version": "rubric-2026-10-a",
+      "dimensions": ["constraints", "alternatives", "assumptions", "trade_offs"],
+      "constraint_cues": {
+        "ONE-LEAD-EACH": ["one lead", "each shift", "every shift"],
+        "FAIR-LOAD": ["more than one", "two shifts", "fair", "once", "only one shift", "workload"],
+        "AVAILABILITY": ["available", "availability", "free", "only morning", "can only"],
+        "FIRST-AID": ["first aid", "first-aid", "certified", "certification", "rocks", "low tide", "safety"]
+      },
+      "edge_case_cues": ["sick", "cancel", "backup", "drops out", "no-show"],
+      "trade_off_cues": ["left out", "left without", "fair", "instead", "either", "could also"],
+      "anchors": {}
+    },
+    "reviewed_explanation": { "text": "", "accepted_summary": "" },
+    "review": {
+      "author_checked": true,
+      "independent_review": { "status": "pending", "reviewer": null, "date": null },
+      "notes": "Matched variants differ only in the first-aid requirement."
+    }
+  },
+  "variants": [
+    {
+      "variant": "with-constraint",
+      "id": "community.volunteer-shifts@1-with-constraint",
+      "expected_solutions": [
+        { "fields": { "morning": "amara", "midday": "bo", "afternoon": "dev" } },
+        { "fields": { "morning": "carmen", "midday": "amara", "afternoon": "dev" } },
+        { "fields": { "morning": "carmen", "midday": "bo", "afternoon": "dev" } }
+      ],
+      "reviewed_explanation": {
+        "text": "Only Bo and Dev are available in the afternoon, and only Dev is first-aid certified, so Dev leads the afternoon. Morning can then go to Amara or Carmen and midday to Amara or Bo, as long as nobody leads twice. Three assignments work; each leaves one volunteer without a lead role.",
+        "accepted_summary": "Dev leads the afternoon; morning/midday: Amara/Bo, Carmen/Amara, or Carmen/Bo."
+      }
+    },
+    {
+      "variant": "without-constraint",
+      "id": "community.volunteer-shifts@1-without-constraint",
+      "omit_constraints": ["FIRST-AID"],
+      "omit_facts": [1],
+      "expected_solutions": [
+        { "fields": { "morning": "amara", "midday": "bo", "afternoon": "dev" } },
+        { "fields": { "morning": "carmen", "midday": "amara", "afternoon": "bo" } },
+        { "fields": { "morning": "carmen", "midday": "amara", "afternoon": "dev" } },
+        { "fields": { "morning": "carmen", "midday": "bo", "afternoon": "dev" } },
+        { "fields": { "morning": "dev", "midday": "amara", "afternoon": "bo" } }
+      ],
+      "reviewed_explanation": {
+        "text": "The afternoon can go to Bo or Dev. If Bo leads the afternoon, midday must be Amara and morning Carmen or Dev. If Dev leads the afternoon, morning is Amara or Carmen and midday Amara or Bo without repeats. Five assignments meet every listed requirement.",
+        "accepted_summary": "Any of five assignments that respect availability and one-shift-each."
+      }
+    }
+  ]
+}
